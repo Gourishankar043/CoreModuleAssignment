@@ -1,4 +1,3 @@
-
 import 'package:win/core/app_export.dart';
 
 class SampleEntity extends Equatable {

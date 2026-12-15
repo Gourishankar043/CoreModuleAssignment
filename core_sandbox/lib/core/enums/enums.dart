@@ -1,13 +1,7 @@
-enum BaseUrlType {
-  defaultService,
-  microsoftService,
-  chatbotService,
-}
-enum UserRole {
-  accountManager,
-  areaSalesManager,
-  unknown,
-}
+enum BaseUrlType { defaultService, microsoftService, chatbotService }
+
+enum UserRole { accountManager, areaSalesManager, unknown }
+
 enum BadgeType {
   newItem('new', 'New'),
   update('update', 'Update');

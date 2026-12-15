@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:win/core/component/primary_button.dart';
@@ -10,10 +9,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: PrimaryButton(
-            title: 'Submit',
-            onPress: () => count++,
-          ),
+          home: PrimaryButton(title: 'Submit', onPress: () => count++),
         ),
       );
 
@@ -38,29 +34,28 @@ void main() {
       expect(count, 0);
     });
 
-    testWidgets('debounced button ignores quick second tap',
-            (tester) async {
-          var count = 0;
+    testWidgets('debounced button ignores quick second tap', (tester) async {
+      var count = 0;
 
-          await tester.pumpWidget(
-            MaterialApp(
-              home: PrimaryButton(
-                title: 'Submit',
-                debounceEnabled: true,
-                debounceDuration: const Duration(milliseconds: 500),
-                onPress: () => count++,
-              ),
-            ),
-          );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PrimaryButton(
+            title: 'Submit',
+            debounceEnabled: true,
+            debounceDuration: const Duration(milliseconds: 500),
+            onPress: () => count++,
+          ),
+        ),
+      );
 
-          await tester.tap(find.text('Submit'));
-          expect(count, 1);
+      await tester.tap(find.text('Submit'));
+      expect(count, 1);
 
-          await tester.pump(const Duration(milliseconds: 200));
-          await tester.tap(find.text('Submit'));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.text('Submit'));
 
-          expect(count, 1);
-        });
+      expect(count, 1);
+    });
 
     testWidgets('displays left and right icons', (tester) async {
       await tester.pumpWidget(
@@ -81,17 +76,13 @@ void main() {
     testWidgets('exposes testId through Semantics', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          home: PrimaryButton(
-            title: 'Submit',
-            testId: 'primary-submit',
-          ),
+          home: PrimaryButton(title: 'Submit', testId: 'primary-submit'),
         ),
       );
 
       final semanticsFinder = find.byWidgetPredicate(
-            (widget) =>
-        widget is Semantics &&
-            widget.properties.label == 'primary-submit',
+        (widget) =>
+            widget is Semantics && widget.properties.label == 'primary-submit',
       );
 
       expect(semanticsFinder, findsOneWidget);

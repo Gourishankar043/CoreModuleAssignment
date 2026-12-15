@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:win/core/component/debouncer.dart';
 
@@ -45,7 +44,6 @@ class PrimaryButton extends StatefulWidget {
 class _PrimaryButtonState extends State<PrimaryButton> {
   bool _isPressed = false;
 
-
   Color _getDarkerColor(Color color) {
     return color.withValues(
       red: color.r * 0.85,
@@ -54,24 +52,22 @@ class _PrimaryButtonState extends State<PrimaryButton> {
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final enabledBackground =
-        widget.backgroundColor ?? colorScheme.primary;
+    final enabledBackground = widget.backgroundColor ?? colorScheme.primary;
 
     final effectiveBackgroundColor = widget.isEnabled
         ? (_isPressed ? _getDarkerColor(enabledBackground) : enabledBackground)
         : (widget.disabledBackgroundColor ??
-        colorScheme.surfaceContainerHighest);
+              colorScheme.surfaceContainerHighest);
 
-    final effectiveBorderColor =
-        widget.borderColor ?? colorScheme.primary;
+    final effectiveBorderColor = widget.borderColor ?? colorScheme.primary;
 
-    final effectiveTextStyle = widget.titleStyle ??
+    final effectiveTextStyle =
+        widget.titleStyle ??
         (theme.textTheme.labelLarge ?? const TextStyle()).copyWith(
           color: widget.isEnabled
               ? colorScheme.onPrimary
@@ -98,11 +94,9 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           enabled: widget.isEnabled,
           child: Container(
             alignment: Alignment.center,
-            padding: widget.padding ??
-                const EdgeInsets.symmetric(
-                  vertical: 12,
-                  horizontal: 12,
-                ),
+            padding:
+                widget.padding ??
+                const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: effectiveBorderColor),

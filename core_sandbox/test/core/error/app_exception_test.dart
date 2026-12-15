@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:win/core/error/app_exception.dart';
 
@@ -160,8 +159,8 @@ void main() {
       expect(
         exception.toString(),
         'AppException(type: AppErrorType.network, '
-            'screenType: ApiErrorScreenType.screen, '
-            'message: Network error)',
+        'screenType: ApiErrorScreenType.screen, '
+        'message: Network error)',
       );
     });
 
@@ -174,9 +173,9 @@ void main() {
       expect(
         exception.toString(),
         'AppException(type: AppErrorType.server, '
-            'statusCode: 500, '
-            'screenType: ApiErrorScreenType.dialog, '
-            'message: Server error)',
+        'statusCode: 500, '
+        'screenType: ApiErrorScreenType.dialog, '
+        'message: Server error)',
       );
     });
   });

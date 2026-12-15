@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:win/core/error/app_exception.dart';
 import 'package:win/core/state/api_action_state.dart';
@@ -39,9 +38,7 @@ void main() {
     });
 
     test('failure constructor sets failure status and exception', () {
-      const exception = ApiException(
-        message: 'Something went wrong',
-      );
+      const exception = ApiException(message: 'Something went wrong');
 
       const state = ApiActionState.failure(exception);
 
@@ -54,9 +51,7 @@ void main() {
     });
 
     test('two failures with the same exception are equal', () {
-      const exception = ApiException(
-        message: 'Something went wrong',
-      );
+      const exception = ApiException(message: 'Something went wrong');
 
       const first = ApiActionState.failure(exception);
       const second = ApiActionState.failure(exception);
@@ -66,42 +61,32 @@ void main() {
   });
 
   group('ApiActionState copyWith', () {
-    const exception = ApiException(
-      message: 'Something went wrong',
-    );
+    const exception = ApiException(message: 'Something went wrong');
 
     const failedState = ApiActionState.failure(exception);
 
     test('changing status keeps the old exception', () {
-      final result = failedState.copyWith(
-        status: ApiActionStatus.success,
-      );
+      final result = failedState.copyWith(status: ApiActionStatus.success);
 
       expect(result.status, ApiActionStatus.success);
       expect(result.exception, exception);
     });
 
     test('passing exception null does not clear old exception', () {
-      final result = failedState.copyWith(
-        exception: null,
-      );
+      final result = failedState.copyWith(exception: null);
 
       expect(result.exception, exception);
     });
 
     test('clearException true removes old exception', () {
-      final result = failedState.copyWith(
-        clearException: true,
-      );
+      final result = failedState.copyWith(clearException: true);
 
       expect(result.exception, isNull);
       expect(result.status, ApiActionStatus.failure);
     });
 
     test('clearException true takes priority over new exception', () {
-      const newException = ApiException(
-        message: 'New error',
-      );
+      const newException = ApiException(message: 'New error');
 
       final result = failedState.copyWith(
         exception: newException,

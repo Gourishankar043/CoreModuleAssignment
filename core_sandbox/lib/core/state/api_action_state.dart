@@ -1,4 +1,3 @@
-
 import 'package:equatable/equatable.dart';
 import 'package:win/core/error/app_exception.dart';
 
@@ -8,24 +7,16 @@ class ApiActionState extends Equatable {
   final ApiActionStatus status;
   final AppException? exception;
 
-  const ApiActionState({
-    this.status = ApiActionStatus.initial,
-    this.exception,
-  });
+  const ApiActionState({this.status = ApiActionStatus.initial, this.exception});
 
   const ApiActionState.initial() : this();
 
-  const ApiActionState.loading()
-      : this(status: ApiActionStatus.loading);
+  const ApiActionState.loading() : this(status: ApiActionStatus.loading);
 
-  const ApiActionState.success()
-      : this(status: ApiActionStatus.success);
+  const ApiActionState.success() : this(status: ApiActionStatus.success);
 
   const ApiActionState.failure(AppException exception)
-      : this(
-    status: ApiActionStatus.failure,
-    exception: exception,
-  );
+    : this(status: ApiActionStatus.failure, exception: exception);
 
   bool get isInitial => status == ApiActionStatus.initial;
 

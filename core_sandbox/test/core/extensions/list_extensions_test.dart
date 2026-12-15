@@ -1,13 +1,9 @@
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:win/core/extensions/list_extensions.dart';
 
 class TestUser extends Equatable {
-  const TestUser({
-    required this.id,
-    required this.name,
-  });
+  const TestUser({required this.id, required this.name});
 
   final int id;
   final String name;

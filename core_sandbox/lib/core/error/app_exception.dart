@@ -1,4 +1,3 @@
-
 enum AppErrorType {
   network,
   timeout,
@@ -16,12 +15,7 @@ enum AppErrorType {
   unknown,
 }
 
-enum ApiErrorScreenType {
-  snackBar,
-  dialog,
-  screen,
-  none,
-}
+enum ApiErrorScreenType { snackBar, dialog, screen, none }
 
 enum APIErrorCode {
   gatewayTimeout(504),
@@ -54,13 +48,12 @@ class AppException implements Exception {
 
   bool get isRetryable =>
       type == AppErrorType.network ||
-          type == AppErrorType.timeout ||
-          type == AppErrorType.server;
+      type == AppErrorType.timeout ||
+      type == AppErrorType.server;
 
   @override
   String toString() {
-    final codePart =
-    statusCode == null ? '' : ', statusCode: $statusCode';
+    final codePart = statusCode == null ? '' : ', statusCode: $statusCode';
 
     return 'AppException(type: $type$codePart, '
         'screenType: $screenType, message: $message)';

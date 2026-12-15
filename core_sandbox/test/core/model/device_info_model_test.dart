@@ -1,10 +1,10 @@
-
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
 // Replace "your_package_name" with the name from pubspec.yaml.
 import 'package:win/core/model/device_info_model.dart';
+
 void main() {
   group('DeviceInfoModel', () {
     const model = DeviceInfoModel(

@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:win/core/error/app_exception.dart';
 import 'package:win/core/error/exception_handler.dart';
@@ -53,10 +52,7 @@ void main() {
         appendCauseToMessage: true,
       );
 
-      expect(
-        result.message,
-        'Something went wrong: $error',
-      );
+      expect(result.message, 'Something went wrong: $error');
     });
 
     test('preserves original error in cause', () {
