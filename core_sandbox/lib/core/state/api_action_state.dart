@@ -40,3 +40,4 @@ class ApiActionState extends Equatable {
   @override
   List<Object?> get props => [status, exception];
 }
+      

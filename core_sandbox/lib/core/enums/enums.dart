@@ -19,4 +19,12 @@ enum BadgeType {
     }
     return null;
   }
+
+}
+enum CapturedInfo {
+  firstName,
+  lastName,
+  email,
+  phone,
+  address,
 }
